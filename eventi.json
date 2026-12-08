@@ -693,5 +693,90 @@
     ],
     "price": "",
     "startTime": "17:00"
+  },
+  {
+    "id": 14,
+    "name": "Vikinga Fest - Cusago 2027",
+    "start": "2027-06-05",
+    "end": "2027-06-06",
+    "startTime": "10:30",
+    "city": "Cusago",
+    "region": "Lombardia",
+    "address": "Via Cisliano, Cusago (MI), sotto le mura del Castello di Cusago",
+    "desc": "Festival vichingo sotto le mura del Castello di Cusago: villaggio hobbisti, area ristoro, campo vichingo, villaggio dell'esperienza di vita vichinga, tiro con l'arco, conferenze, concerti itineranti, spettacolo del fuoco e, la domenica, l'area dei piccoli vichinghi. Aperto in entrambe le giornate dalle 10:30 alle 24:00. Ingresso gratuito.",
+    "free": true,
+    "price": "",
+    "camp": null,
+    "food": true,
+    "days": [
+      {
+        "title": "Sabato 5 giugno",
+        "items": [
+          [
+            "Dalle 10:30",
+            "Villaggio hobbisti, area ristoro e campo vichingo."
+          ],
+          [
+            "Dalle 12:00",
+            "Villaggio dell'esperienza di vita vichinga."
+          ],
+          [
+            "Dalle 16:30",
+            "Tiro con l'arco."
+          ],
+          [
+            "18:00",
+            "Conferenza."
+          ],
+          [
+            "Dalle 19:00",
+            "Concerto itinerante."
+          ],
+          [
+            "20:30",
+            "Scontro tra i re dei 4 regni."
+          ],
+          [
+            "21:30",
+            "Spettacolo del fuoco."
+          ]
+        ]
+      },
+      {
+        "title": "Domenica 6 giugno",
+        "items": [
+          [
+            "Dalle 10:30",
+            "Villaggio hobbisti, area ristoro e campo vichingo."
+          ],
+          [
+            "Dalle 11:30",
+            "Villaggio dell'esperienza di vita vichinga."
+          ],
+          [
+            "15:30",
+            "Conferenza."
+          ],
+          [
+            "Dalle 16:00",
+            "Tiro con l'arco."
+          ],
+          [
+            "Dalle 16:30",
+            "Area piccoli vichinghi."
+          ],
+          [
+            "Dalle 17:30",
+            "Concerto itinerante."
+          ]
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Evento su Facebook",
+        "url": "https://www.facebook.com/events/1660050748859333"
+      }
+    ]
   }
 ]
