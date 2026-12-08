@@ -1,0 +1,16 @@
+name: Controlla eventi.json
+
+on:
+  push:
+    paths:
+      - "eventi.json"
+      - "scripts/valida_eventi.py"
+  workflow_dispatch:
+
+jobs:
+  valida:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verifica che eventi.json sia scritto bene
+        run: python3 scripts/valida_eventi.py
