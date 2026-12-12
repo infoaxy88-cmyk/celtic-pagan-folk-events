@@ -778,5 +778,25 @@
         "url": "https://www.facebook.com/events/1660050748859333"
       }
     ]
+  },
+  {
+    "id": 15,
+    "name": "Barbarica - Celtic Festival (Sondalo 2027)",
+    "start": "2027-05-22",
+    "end": "2027-05-23",
+    "city": "Sondalo",
+    "region": "Lombardia",
+    "address": "Centro polifunzionale, Via Verdi, Sondalo (SO)",
+    "desc": "Festival dedicato alla cultura celtica tra mito, storia e natura, a Sondalo (SO), in Alta Valtellina. Le informazioni su programma, ingresso, campeggio e ristorazione dell'edizione 2027 non sono ancora state pubblicate. L'edizione 2026 (23-24 maggio, la quarta) si è svolta nell'area verde e nella tensostruttura coperta del centro polifunzionale di Via Verdi, con rievocazioni storiche, mercato celtico, conferenze, musica dal vivo e cucina gallica. Per informazioni: Infopoint APT Sondalo, tel. 0342 8018816, info.sondalo@sondalo.eu.",
+    "free": null,
+    "price": "",
+    "camp": null,
+    "food": null,
+    "links": [
+      {
+        "label": "Scheda dell'edizione 2026 (APT Sondalo)",
+        "url": "https://www.bormio.eu/en/eventi/barbarica-celtic-festival-via-verdi-2"
+      }
+    ]
   }
 ]
