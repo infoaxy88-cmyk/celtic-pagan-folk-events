@@ -798,5 +798,29 @@
         "url": "https://www.bormio.eu/en/eventi/barbarica-celtic-festival-via-verdi-2"
       }
     ]
+  },
+  {
+    "id": 16,
+    "name": "SKÁLD",
+    "start": "2027-10-26",
+    "end": "2027-10-26",
+    "city": "Milano",
+    "region": "Lombardia",
+    "address": "Magazzini Generali, Via Pietrasanta 14",
+    "desc": "Concerto della band neofolk francese SKÁLD ai Magazzini Generali di Milano, unica data italiana confermata del nuovo tour europeo. Altre due band di supporto saranno annunciate in seguito. Biglietti in vendita su MC2Live.it e Vivaticket dalle 10:00 del 18 dicembre 2026. Orari e prezzi non sono ancora indicati.",
+    "free": false,
+    "price": "",
+    "camp": null,
+    "food": null,
+    "links": [
+      {
+        "label": "Biglietti su Vivaticket",
+        "url": "https://mc2live.vivaticket.it/it/event/skald/328771"
+      },
+      {
+        "label": "Annuncio su MC2 Live",
+        "url": "https://mc2live.it/skald-una-data-a-milano-a-fine-ottobre-2027/"
+      }
+    ]
   }
 ]
