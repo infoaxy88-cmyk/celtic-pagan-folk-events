@@ -61,6 +61,9 @@ def main():
                 errori.append("%s: un evento rinviato richiede 'newStart' e 'newEnd' (AAAA-MM-GG)" % nome)
         if "startTime" in e and not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", str(e["startTime"])):
             errori.append("%s: 'startTime' deve essere un orario nel formato HH:MM (es. 18:30)" % nome)
+        for coord in ("lat", "lon"):
+            if coord in e and not isinstance(e[coord], (int, float)):
+                errori.append("%s: '%s' deve essere un numero (coordinata, facoltativa)" % (nome, coord))
         for link in e.get("links", []):
             if not (isinstance(link, dict) and str(link.get("url", "")).startswith(("http://", "https://"))
                     and link.get("label")):

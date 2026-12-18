@@ -25,7 +25,7 @@
   --warn: #8a3b05;
   --warn-soft: #fde9d3;
   --bad: #9b1c1c;
-  --bad-soft: #fbe0e0;
+  --bad-soft: #fbe0e0; --w-sun: #d98a00; --w-cloud: #7f918b; --w-rain: #2f6fa8; --w-snow: #6aa6c9;
   --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
   --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -33,14 +33,14 @@
   :root:not([data-theme="light"]) {
     --bg: #0e1615; --surface: #162221; --fg: #e6efec; --muted: #9db0aa; --line: #2a3b38;
     --accent: #5fc9ae; --accent-fg: #0b1412; --accent-soft: #1b3a34;
-    --warn: #f4b27a; --warn-soft: #3d2a17; --bad: #f4a3a3; --bad-soft: #3d1c1c;
+    --warn: #f4b27a; --warn-soft: #3d2a17; --bad: #f4a3a3; --bad-soft: #3d1c1c; --w-sun: #f4c15a; --w-cloud: #9db0aa; --w-rain: #7db4e6; --w-snow: #b9dcf0;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0e1615; --surface: #162221; --fg: #e6efec; --muted: #9db0aa; --line: #2a3b38;
   --accent: #5fc9ae; --accent-fg: #0b1412; --accent-soft: #1b3a34;
-  --warn: #f4b27a; --warn-soft: #3d2a17; --bad: #f4a3a3; --bad-soft: #3d1c1c;
+  --warn: #f4b27a; --warn-soft: #3d2a17; --bad: #f4a3a3; --bad-soft: #3d1c1c; --w-sun: #f4c15a; --w-cloud: #9db0aa; --w-rain: #7db4e6; --w-snow: #b9dcf0;
   color-scheme: dark;
 }
 [hidden] { display: none !important; }
@@ -101,6 +101,12 @@ h2.month small { font-family: var(--font-body); color: var(--muted); font-size: 
 .card.soon { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
 .card.off .title { text-decoration: line-through; color: var(--muted); }
 .date { background: var(--accent-soft); color: var(--accent); border-radius: 8px; text-align: center; padding: 6px 4px; align-self: start; font-variant-numeric: tabular-nums; }
+.side .date { align-self: stretch; }
+.side { display: flex; flex-direction: column; gap: 6px; align-self: start; min-width: 0; }
+.wx { background: var(--accent-soft); border-radius: 8px; padding: 6px 2px 5px; text-align: center; font-variant-numeric: tabular-nums; line-height: 1.2; pointer-events: none; }
+.wx svg { width: 30px; height: 30px; display: block; margin: 0 auto 2px; }
+.wx .tx { display: block; font-weight: 600; font-size: 13px; color: var(--fg); }
+.wx .tn { display: block; font-size: 12px; color: var(--muted); }
 .date .d { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1.1; display: block; }
 .date .m { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; display: block; }
 .date .to { font-size: 11px; display: block; margin-top: 2px; opacity: 0.85; }
@@ -135,6 +141,9 @@ h2.month small { font-family: var(--font-body); color: var(--muted); font-size: 
   .pill { font-size: 0; height: 6px; padding: 0; }
   .more { display: none; }
   .card { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; }
+  .wx svg { width: 26px; height: 26px; }
+  .wx .tx { font-size: 12px; }
+  .wx .tn { font-size: 11px; }
 }
 
 .overlay { position: fixed; inset: 0; background: rgba(8, 14, 13, 0.6); display: flex; align-items: flex-end; justify-content: center; z-index: 50; padding: 0; }
@@ -226,7 +235,7 @@ footer { margin-top: 36px; color: var(--muted); font-size: 13px; }
 
   <main id="view"></main>
 
-  <footer>Consultazione libera, senza registrazione. Dove un dato non è indicato dall'organizzatore, la scheda riporta "Non indicato".</footer>
+  <footer>Consultazione libera, senza registrazione. Dove un dato non è indicato dall'organizzatore, la scheda riporta "Non indicato". Previsioni meteo per gli eventi dei prossimi 7 giorni: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a>.</footer>
 </div>
 
 <div class="overlay" id="overlay" hidden>
@@ -307,13 +316,92 @@ function tagsFor(e) {
   return t.join("");
 }
 
+// ---- Meteo (Open-Meteo): solo per gli eventi che iniziano entro 7 giorni; cache di 24 ore ----
+var WX_TTL = 24 * 3600 * 1000, wxPending = {};
+function wxStore() { try { return JSON.parse(localStorage.getItem("cpf-wx") || "{}"); } catch (x) { return {}; } }
+function wxSave(o) { try { localStorage.setItem("cpf-wx", JSON.stringify(o)); } catch (x) {} }
+function wxEligible(e) { if (e.status === "annullato") return false; var d = daysBetween(TODAY, e.rs); return d >= 0 && d <= 7; }
+function wxKind(c) {
+  if (c === 0 || c === 1) return "sun";
+  if (c === 2) return "part";
+  if (c === 3) return "cloud";
+  if (c === 45 || c === 48) return "fog";
+  if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) return "rain";
+  if ((c >= 71 && c <= 77) || c === 85 || c === 86) return "snow";
+  if (c >= 95) return "storm";
+  return "cloud";
+}
+var WX_LABEL = { sun: "sereno", part: "parzialmente nuvoloso", cloud: "nuvoloso", fog: "nebbia", rain: "pioggia", snow: "neve", storm: "temporale" };
+var WX_CLOUD = '<path d="M9 24h14a5 5 0 0 0 .6-9.96A7 7 0 0 0 10 12.5 5.8 5.8 0 0 0 9 24z" fill="var(--w-cloud)"/>';
+function wxIcon(k) {
+  var s = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">';
+  var rays = "";
+  for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4; rays += '<line x1="' + (16 + 9 * Math.cos(a)).toFixed(1) + '" y1="' + (16 + 9 * Math.sin(a)).toFixed(1) + '" x2="' + (16 + 12 * Math.cos(a)).toFixed(1) + '" y2="' + (16 + 12 * Math.sin(a)).toFixed(1) + '"/>'; }
+  if (k === "sun") s += '<circle cx="16" cy="16" r="6" fill="var(--w-sun)"/><g stroke="var(--w-sun)" stroke-width="2" stroke-linecap="round">' + rays + "</g>";
+  else if (k === "part") s += '<circle cx="21" cy="11" r="5" fill="var(--w-sun)"/><g transform="translate(-2 3)">' + WX_CLOUD + "</g>";
+  else if (k === "cloud") s += WX_CLOUD;
+  else if (k === "fog") s += '<g stroke="var(--w-cloud)" stroke-width="2.4" stroke-linecap="round"><line x1="7" y1="10" x2="25" y2="10"/><line x1="5" y1="16" x2="27" y2="16"/><line x1="8" y1="22" x2="24" y2="22"/></g>';
+  else if (k === "rain") s += '<g transform="translate(0 -3)">' + WX_CLOUD + '</g><g stroke="var(--w-rain)" stroke-width="2" stroke-linecap="round"><line x1="12" y1="24" x2="10.5" y2="28"/><line x1="17" y1="24" x2="15.5" y2="28"/><line x1="22" y1="24" x2="20.5" y2="28"/></g>';
+  else if (k === "snow") s += '<g transform="translate(0 -3)">' + WX_CLOUD + '</g><g fill="var(--w-snow)"><circle cx="12" cy="25" r="1.7"/><circle cx="17" cy="28" r="1.7"/><circle cx="22" cy="25" r="1.7"/></g>';
+  else s += '<g transform="translate(0 -4)">' + WX_CLOUD + '</g><polygon points="17.5,20 12,27 16,27 14.5,31 21,23.5 17,23.5 19,20" fill="var(--w-sun)"/>';
+  return s + "</svg>";
+}
+function wxGeo(e) {
+  if (typeof e.lat === "number" && typeof e.lon === "number") return Promise.resolve({ lat: e.lat, lon: e.lon });
+  var k = "geo|" + e.city.toLowerCase(), g = wxStore()[k];
+  if (g && Date.now() - g.ts < 30 * 24 * 3600 * 1000) return Promise.resolve(g);
+  return fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(e.city) + "&count=5&language=it&format=json&countryCode=IT")
+    .then(function (r) { if (!r.ok) throw new Error("geo"); return r.json(); })
+    .then(function (j) {
+      var r0 = j.results && j.results[0]; if (!r0) throw new Error("geo");
+      var o = { lat: r0.latitude, lon: r0.longitude, ts: Date.now() };
+      var s = wxStore(); s[k] = o; wxSave(s); return o;
+    });
+}
+function wxGet(e) {
+  var day = iso(e.rs), key = "w|" + e.id + "|" + day, c = wxStore()[key];
+  if (c && Date.now() - c.ts < WX_TTL) return Promise.resolve(c);
+  if (wxPending[key]) return wxPending[key];
+  var p = wxGeo(e).then(function (g) {
+    return fetch("https://api.open-meteo.com/v1/forecast?latitude=" + g.lat + "&longitude=" + g.lon + "&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FRome&start_date=" + day + "&end_date=" + day)
+      .then(function (r) { if (!r.ok) throw new Error("wx"); return r.json(); });
+  }).then(function (j) {
+    var d = j.daily, o = { code: d.weather_code[0], max: d.temperature_2m_max[0], min: d.temperature_2m_min[0], ts: Date.now() };
+    if (o.code == null || o.max == null || o.min == null) throw new Error("wx");
+    var s = wxStore();
+    Object.keys(s).forEach(function (k) { if (k.indexOf("w|") === 0 && Date.now() - s[k].ts > 3 * DAY) delete s[k]; });
+    s[key] = o; wxSave(s); return o;
+  }).catch(function () { if (c) return c; throw new Error("wx"); });
+  wxPending[key] = p;
+  var done = function () { delete wxPending[key]; };
+  p.then(done, done);
+  return p;
+}
+function wxFill() {
+  Array.prototype.forEach.call(document.querySelectorAll(".wx[data-wx]"), function (el) {
+    var e = EVENTS.filter(function (x) { return x.id === +el.getAttribute("data-wx"); })[0];
+    if (!e) return;
+    wxGet(e).then(function (w) {
+      var k = wxKind(w.code), mx = Math.round(w.max), mn = Math.round(w.min);
+      el.innerHTML = wxIcon(k) + '<span class="tx">' + mx + '°</span><span class="tn">' + mn + "°</span>";
+      el.setAttribute("role", "img");
+      el.setAttribute("aria-label", "Meteo previsto: " + WX_LABEL[k] + ", massima " + mx + " gradi, minima " + mn + " gradi");
+      el.title = "Previsto: " + WX_LABEL[k] + ", max " + mx + "°, min " + mn + "°";
+      el.hidden = false;
+    }).catch(function () { el.hidden = true; });
+  });
+}
+setInterval(function () { if (!document.hidden) wxFill(); }, 3600000);
+document.addEventListener("visibilitychange", function () { if (!document.hidden) wxFill(); });
+
 function cardHtml(e) {
   var soon = e.status === "ok" && e.re >= TODAY && daysBetween(TODAY, e.rs) <= 14;
   var off = e.status === "annullato";
   var multi = e.rs.getTime() !== e.re.getTime();
   return '<div class="card' + (soon ? " soon" : "") + (off ? " off" : "") + '">' +
-    '<span class="date"><span class="d">' + e.rs.getDate() + '</span><span class="m">' + esc(fmtMon3.format(e.rs).replace(".", "")) + "</span>" +
+    '<div class="side"><span class="date"><span class="d">' + e.rs.getDate() + '</span><span class="m">' + esc(fmtMon3.format(e.rs).replace(".", "")) + "</span>" +
     (multi ? '<span class="to">→ ' + e.re.getDate() + " " + esc(fmtMon3.format(e.re).replace(".", "")) + "</span>" : "") + "</span>" +
+    (wxEligible(e) ? '<div class="wx" data-wx="' + e.id + '" hidden></div>' : "") + "</div>" +
     '<div><h3 class="title" style="font-size:1.05rem"><button type="button" class="open" data-id="' + e.id + '">' + esc(e.name) + '</button></h3><p class="where">' + esc(e.city) + ", " + esc(e.region) + mapLink(e, "Mappa") + '</p><span class="tags">' + tagsFor(e) + "</span></div></div>";
 }
 
@@ -386,6 +474,7 @@ function render() {
   $("view").innerHTML = isList ? renderList() : renderMonth();
   Array.prototype.forEach.call(document.querySelectorAll("#quick .chip"), function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-q") === state.quick); });
   updateBadge();
+  wxFill();
 }
 
 function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }

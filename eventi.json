@@ -822,5 +822,38 @@
         "url": "https://mc2live.it/skald-una-data-a-milano-a-fine-ottobre-2027/"
       }
     ]
+  },
+  {
+    "id": 17,
+    "name": "Uttern - Live Ritual",
+    "start": "2027-02-11",
+    "end": "2027-02-11",
+    "startTime": "20:30",
+    "city": "Milano",
+    "region": "Lombardia",
+    "address": "C.I.Q - Centro Internazionale di Quartiere, Via Fabio Massimo 19, 20139",
+    "desc": "Live ritual degli Uttern, gruppo italiano di cinque donne che fa musica pagano-sciamanica. Un grande rituale musicale in cui acqua, fuoco, terra e aria si uniscono allo Spirito, condiviso anche con il pubblico, tra ritmi forti, momenti mistici e canti sussurrati. Dalle 20:30 alle 22:30. Organizzazione: Andante Booking & MGMT. Biglietti e costi non sono indicati: consulta l'evento su Facebook o la scheda su cheventi.it.",
+    "free": null,
+    "price": "",
+    "camp": null,
+    "food": null,
+    "links": [
+      {
+        "label": "Evento su Facebook",
+        "url": "https://www.facebook.com/events/ciq-centro-internazionale-di-quartiere/uttern-live-ritual-milano-ciq/1110082832057895/"
+      },
+      {
+        "label": "Scheda su cheventi.it",
+        "url": "https://www.cheventi.it/eventi/2026-uttern-live-ritual-milano-ciq-mi/"
+      },
+      {
+        "label": "C.I.Q - Centro Internazionale di Quartiere",
+        "url": "https://www.ciqmilano.it/"
+      },
+      {
+        "label": "Sito degli Uttern",
+        "url": "https://utternofficial.com/"
+      }
+    ]
   }
 ]
