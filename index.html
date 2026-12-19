@@ -87,7 +87,7 @@ details.filters > summary .badge-n { background: var(--accent); color: var(--acc
 h2.month { font-family: var(--font-display); font-size: 1.25rem; margin: 26px 0 10px; text-transform: capitalize; display: flex; align-items: baseline; gap: 10px; }
 h2.month small { font-family: var(--font-body); color: var(--muted); font-size: 13px; font-weight: 400; text-transform: none; }
 .list { display: flex; flex-direction: column; gap: 10px; }
-.card { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; text-align: left; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px 12px 12px; }
+.card { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; text-align: left; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px 12px 12px; }
 .open { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; text-decoration: inherit; cursor: pointer; }
 .open::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
 .open:focus-visible { outline: none; }
@@ -103,6 +103,11 @@ h2.month small { font-family: var(--font-body); color: var(--muted); font-size: 
 .date { background: var(--accent-soft); color: var(--accent); border-radius: 8px; text-align: center; padding: 6px 4px; align-self: start; font-variant-numeric: tabular-nums; }
 .side .date { align-self: stretch; }
 .side { display: flex; flex-direction: column; gap: 6px; align-self: start; min-width: 0; }
+.part { position: relative; z-index: 1; align-self: start; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; line-height: 1.2; color: var(--muted); cursor: pointer; padding: 5px 7px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.part input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.part:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.partrow { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.partrow input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
 .wx { background: var(--accent-soft); border-radius: 8px; padding: 6px 4px; display: flex; align-items: center; justify-content: center; gap: 4px; text-align: left; font-variant-numeric: tabular-nums; line-height: 1.2; pointer-events: none; }
 .wx svg { width: 30px; height: 30px; display: block; flex: none; }
 .wx .tt { display: flex; flex-direction: column; }
@@ -142,7 +147,8 @@ h2.month small { font-family: var(--font-body); color: var(--muted); font-size: 
   .cell { min-height: 46px; padding: 3px; }
   .pill { font-size: 0; height: 6px; padding: 0; }
   .more { display: none; }
-  .card { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; }
+  .card { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 10px; }
+  .part { font-size: 10px; padding: 4px 5px; }
   .wx svg { width: 26px; height: 26px; }
   .wx .tx { font-size: 12px; }
   .wx .tn { font-size: 11px; }
@@ -227,6 +233,7 @@ footer { margin-top: 36px; color: var(--muted); font-size: 13px; }
       <div class="field"><label for="f-price">Ingresso</label><select id="f-price"><option value="">Indifferente</option><option value="si">Gratuito</option><option value="no">A pagamento</option></select></div>
       <div class="field"><label for="f-camp">Campeggio</label><select id="f-camp"><option value="">Indifferente</option><option value="si">Con campeggio</option><option value="no">Senza campeggio</option></select></div>
       <div class="field"><label for="f-food">Food</label><select id="f-food"><option value="">Indifferente</option><option value="si">Con food</option><option value="no">Senza food</option></select></div>
+      <div class="field"><label for="f-part">Partecipazione</label><select id="f-part"><option value="">Indifferente</option><option value="si">Quelli a cui partecipo</option><option value="no">Non segnati</option></select></div>
       <label class="check field wide" style="flex-direction:row"><input type="checkbox" id="f-past" style="width:auto"> Mostra anche gli eventi passati (archivio)</label>
       <p class="note">Con un filtro su ingresso, campeggio o food, gli eventi che non indicano quel dato non compaiono.</p>
       <button type="button" class="reset" id="reset">Azzera i filtri</button>
@@ -237,7 +244,7 @@ footer { margin-top: 36px; color: var(--muted); font-size: 13px; }
 
   <main id="view"></main>
 
-  <footer>Consultazione libera, senza registrazione. Dove un dato non è indicato dall'organizzatore, la scheda riporta "Non indicato". Previsioni meteo per gli eventi dei prossimi 7 giorni: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a>.</footer>
+  <footer>Consultazione libera, senza registrazione. Dove un dato non è indicato dall'organizzatore, la scheda riporta "Non indicato". La casella "Partecipo" resta salvata solo su questo dispositivo. Previsioni meteo per gli eventi dei prossimi 7 giorni: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a>.</footer>
 </div>
 
 <div class="overlay" id="overlay" hidden>
@@ -267,15 +274,19 @@ EVENTS.forEach(function (e) {
 });
 
 var NO_UPCOMING = !EVENTS.some(function (e) { return e.status === "ok" && e.re >= TODAY; });
-var state = { view: "list", quick: "all", from: "", to: "", region: "", price: "", camp: "", food: "", past: NO_UPCOMING, month: (function () { var d = NO_UPCOMING ? EVENTS[EVENTS.length - 1].rs : TODAY; return new Date(d.getFullYear(), d.getMonth(), 1); })() };
+var state = { view: "list", quick: "all", from: "", to: "", region: "", price: "", camp: "", food: "", part: "", past: NO_UPCOMING, month: (function () { var d = NO_UPCOMING ? EVENTS[EVENTS.length - 1].rs : TODAY; return new Date(d.getFullYear(), d.getMonth(), 1); })() };
 var $ = function (id) { return document.getElementById(id); };
 var lastFocus = null;
+var PART = (function () { try { var a = JSON.parse(localStorage.getItem("cpf-part") || "[]"); return Array.isArray(a) ? a : []; } catch (x) { return []; } })();
+function partSave() { try { localStorage.setItem("cpf-part", JSON.stringify(PART)); } catch (x) {} }
+function isPart(id) { return PART.indexOf(id) >= 0; }
 
 function matches(e, ignorePeriod) {
   if (state.region && e.region !== state.region) return false;
   if (state.price && e.free !== (state.price === "si")) return false;
   if (state.camp && e.camp !== (state.camp === "si")) return false;
   if (state.food && e.food !== (state.food === "si")) return false;
+  if (state.part && isPart(e.id) !== (state.part === "si")) return false;
   if (!ignorePeriod) {
     if (!state.past && e.re < TODAY) return false;
     if (state.from && e.re < pd(state.from)) return false;
@@ -404,7 +415,8 @@ function cardHtml(e) {
     '<div class="side"><span class="date"><span class="d">' + e.rs.getDate() + '</span><span class="m">' + esc(fmtMon3.format(e.rs).replace(".", "")) + "</span>" +
     (multi ? '<span class="to">→ ' + e.re.getDate() + " " + esc(fmtMon3.format(e.re).replace(".", "")) + "</span>" : "") + "</span>" +
     (wxEligible(e) ? '<div class="wx" data-wx="' + e.id + '" hidden></div>' : "") + "</div>" +
-    '<div><h3 class="title" style="font-size:1.05rem"><button type="button" class="open" data-id="' + e.id + '">' + esc(e.name) + '</button></h3><p class="where">' + esc(e.city) + ", " + esc(e.region) + mapLink(e, "Mappa") + '</p><span class="tags">' + tagsFor(e) + "</span></div></div>";
+    '<div><h3 class="title" style="font-size:1.05rem"><button type="button" class="open" data-id="' + e.id + '">' + esc(e.name) + '</button></h3><p class="where">' + esc(e.city) + ", " + esc(e.region) + mapLink(e, "Mappa") + '</p><span class="tags">' + tagsFor(e) + "</span></div>" +
+    '<label class="part"><input type="checkbox" data-part="' + e.id + '"' + (isPart(e.id) ? " checked" : "") + ' aria-label="Partecipo a ' + esc(e.name) + '"><span>Partecipo</span></label></div>';
 }
 
 function renderList() {
@@ -458,6 +470,7 @@ function updateBadge() {
   if (state.price) n++;
   if (state.camp) n++;
   if (state.food) n++;
+  if (state.part) n++;
   if (state.view === "list" && (state.from || state.to || state.quick !== "all")) n++;
   if (state.past && !NO_UPCOMING && state.quick !== "everything") n++;
   var b = $("nfilters");
@@ -505,7 +518,8 @@ function openEvent(id, trigger) {
   h += "<dt>Luogo</dt><dd>" + esc(e.city) + " (" + esc(e.region) + ")<br>" + esc(e.address) + "<br>" + mapLink(e, "Apri su Google Maps") + "</dd>";
   h += "<dt>Ingresso</dt><dd>" + esc(priceText(e)) + "</dd>";
   h += "<dt>Campeggio</dt><dd>" + (e.camp === null ? "Non indicato" : e.camp ? "Sì" : "No") + "</dd>";
-  h += "<dt>Food</dt><dd>" + (e.food === null ? "Non indicato" : e.food ? "Sì" : "No") + "</dd></dl>";
+  h += "<dt>Food</dt><dd>" + (e.food === null ? "Non indicato" : e.food ? "Sì" : "No") + "</dd>";
+  h += '<dt>Partecipazione</dt><dd><label class="partrow"><input type="checkbox" data-part="' + e.id + '"' + (isPart(e.id) ? " checked" : "") + '> Partecipo</label></dd></dl>';
   h += '<div class="more-body" id="more-body"><p style="margin:0">' + esc(e.desc) + "</p>";
   if (e.days && e.days.length) {
     e.days.forEach(function (d) {
@@ -563,12 +577,22 @@ document.addEventListener("click", function (ev) {
   var q = t.closest && t.closest("#quick .chip");
   if (q) { setQuick(q.getAttribute("data-q")); render(); }
 });
+document.addEventListener("change", function (ev) {
+  var t = ev.target;
+  if (!t.hasAttribute || !t.hasAttribute("data-part")) return;
+  var id = +t.getAttribute("data-part"), i = PART.indexOf(id);
+  if (t.checked && i < 0) PART.push(id);
+  if (!t.checked && i >= 0) PART.splice(i, 1);
+  partSave();
+  if (state.part) { render(); return; }
+  Array.prototype.forEach.call(document.querySelectorAll('input[data-part="' + id + '"]'), function (c) { c.checked = t.checked; });
+});
 document.addEventListener("keydown", function (ev) {
   if (ev.key === "Escape" && !$("overlay").hidden) closeEvent();
 });
 $("v-list").addEventListener("click", function () { state.view = "list"; render(); });
 $("v-month").addEventListener("click", function () { state.view = "month"; render(); });
-[["f-region", "region"], ["f-price", "price"], ["f-camp", "camp"], ["f-food", "food"]].forEach(function (p) {
+[["f-region", "region"], ["f-price", "price"], ["f-camp", "camp"], ["f-food", "food"], ["f-part", "part"]].forEach(function (p) {
   $(p[0]).addEventListener("change", function (e) { state[p[1]] = e.target.value; render(); });
 });
 $("f-from").addEventListener("change", function (e) { state.from = e.target.value; state.quick = "custom"; render(); });
@@ -580,8 +604,8 @@ $("f-past").addEventListener("change", function (e) {
   render();
 });
 $("reset").addEventListener("click", function () {
-  state.region = state.price = state.camp = state.food = ""; state.past = NO_UPCOMING;
-  $("f-region").value = $("f-price").value = $("f-camp").value = $("f-food").value = ""; $("f-past").checked = NO_UPCOMING;
+  state.region = state.price = state.camp = state.food = state.part = ""; state.past = NO_UPCOMING;
+  $("f-region").value = $("f-price").value = $("f-camp").value = $("f-food").value = $("f-part").value = ""; $("f-past").checked = NO_UPCOMING;
   setQuick("all"); render();
 });
 
