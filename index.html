@@ -63,6 +63,10 @@ header.top { padding-block: 28px 18px; display: flex; flex-wrap: wrap; align-ite
 .tagline { margin: 6px 0 0; color: var(--muted); max-width: 40ch; text-wrap: balance; }
 .proto { font-size: 12px; background: var(--warn-soft); color: var(--warn); padding: 6px 10px; border-radius: 6px; max-width: 34ch; }
 
+.barl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.qpart { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 8px 12px; font-weight: 500; cursor: pointer; }
+.qpart input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.qpart:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
 .seg button { border: 0; background: transparent; padding: 8px 16px; font-weight: 500; }
@@ -206,10 +210,13 @@ footer { margin-top: 36px; color: var(--muted); font-size: 13px; }
   </header>
 
   <div class="bar">
+   <div class="barl">
     <div class="seg" role="group" aria-label="Tipo di vista">
       <button type="button" id="v-list" aria-pressed="true">Elenco</button>
       <button type="button" id="v-month" aria-pressed="false">Mese</button>
     </div>
+    <label class="qpart" title="Mostra solo gli eventi a cui partecipo"><input type="checkbox" id="q-part"> Partecipo</label>
+   </div>
     <span class="count" id="count" aria-live="polite"></span>
   </div>
 
@@ -484,6 +491,7 @@ function render() {
   $("period-box").hidden = !isList; $("from-box").hidden = !isList; $("to-box").hidden = !isList;
   document.querySelector(".check").hidden = !isList;
   $("f-past").checked = state.past;
+  $("f-part").value = state.part; $("q-part").checked = state.part === "si";
   $("notice").hidden = !NO_UPCOMING;
   $("view").innerHTML = isList ? renderList() : renderMonth();
   Array.prototype.forEach.call(document.querySelectorAll("#quick .chip"), function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-q") === state.quick); });
@@ -589,6 +597,7 @@ document.addEventListener("change", function (ev) {
 document.addEventListener("keydown", function (ev) {
   if (ev.key === "Escape" && !$("overlay").hidden) closeEvent();
 });
+$("q-part").addEventListener("change", function (e) { state.part = e.target.checked ? "si" : ""; render(); });
 $("v-list").addEventListener("click", function () { state.view = "list"; render(); });
 $("v-month").addEventListener("click", function () { state.view = "month"; render(); });
 [["f-region", "region"], ["f-price", "price"], ["f-camp", "camp"], ["f-food", "food"], ["f-part", "part"]].forEach(function (p) {
