@@ -234,7 +234,7 @@ footer { margin-top: 12px; color: var(--muted); font-size: 13px; }
       </div>
       <div class="field" id="from-box"><label for="f-from">Dal</label><input type="date" id="f-from"></div>
       <div class="field" id="to-box"><label for="f-to">Al</label><input type="date" id="f-to"></div>
-      <div class="field"><label for="f-region">Area geografica</label><select id="f-region"><option value="">Tutte le regioni</option></select></div>
+      <div class="field"><label for="f-region">Area geografica</label><select id="f-region"><option value="">Tutte le aree</option><optgroup label="Macro-aree"><option value="@nord">Nord</option><option value="@centro">Centro</option><option value="@sud">Sud/Isole</option><option value="@estero">Estero</option></optgroup><optgroup label="Regioni" id="g-regions"></optgroup></select></div>
       <div class="field"><label for="f-price">Ingresso</label><select id="f-price"><option value="">Indifferente</option><option value="si">Gratuito</option><option value="no">A pagamento</option></select></div>
       <div class="field"><label for="f-camp">Campeggio</label><select id="f-camp"><option value="">Indifferente</option><option value="si">Con campeggio</option><option value="no">Senza campeggio</option></select></div>
       <div class="field"><label for="f-food">Food</label><select id="f-food"><option value="">Indifferente</option><option value="si">Con food</option><option value="no">Senza food</option></select></div>
@@ -284,12 +284,26 @@ var NO_UPCOMING = !EVENTS.some(function (e) { return e.status === "ok" && e.re >
 var state = { view: "list", quick: "all", from: "", to: "", region: "", price: "", camp: "", food: "", part: "", past: NO_UPCOMING, month: (function () { var d = NO_UPCOMING ? EVENTS[EVENTS.length - 1].rs : TODAY; return new Date(d.getFullYear(), d.getMonth(), 1); })() };
 var $ = function (id) { return document.getElementById(id); };
 var lastFocus = null;
+// Macro-aree: Nord, Centro, Sud/Isole per le regioni italiane; qualsiasi altra regione/paese indicato in "region" è Estero.
+var AREE = {
+  nord: ["Valle d'Aosta", "Piemonte", "Lombardia", "Liguria", "Trentino-Alto Adige", "Trentino", "Alto Adige", "Sudtirolo", "Veneto", "Friuli-Venezia Giulia", "Friuli", "Emilia-Romagna"],
+  centro: ["Toscana", "Umbria", "Marche", "Lazio"],
+  sud: ["Abruzzo", "Molise", "Campania", "Puglia", "Basilicata", "Calabria", "Sicilia", "Sardegna"]
+};
+function normReg(r) { return String(r || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]+/g, " ").trim(); }
+var AREA_OF = {};
+Object.keys(AREE).forEach(function (a) { AREE[a].forEach(function (r) { AREA_OF[normReg(r)] = a; }); });
+AREA_OF["val d aosta"] = "nord"; AREA_OF["valle daosta"] = "nord";
+function areaOf(region) { var n = normReg(region); if (!n) return ""; return AREA_OF[n] || "estero"; }
 var PART = (function () { try { var a = JSON.parse(localStorage.getItem("cpf-part") || "[]"); return Array.isArray(a) ? a : []; } catch (x) { return []; } })();
 function partSave() { try { localStorage.setItem("cpf-part", JSON.stringify(PART)); } catch (x) {} }
 function isPart(id) { return PART.indexOf(id) >= 0; }
 
 function matches(e, ignorePeriod) {
-  if (state.region && e.region !== state.region) return false;
+  if (state.region) {
+    if (state.region.charAt(0) === "@") { if (areaOf(e.region) !== state.region.slice(1)) return false; }
+    else if (e.region !== state.region) return false;
+  }
   if (state.price && e.free !== (state.price === "si")) return false;
   if (state.camp && e.camp !== (state.camp === "si")) return false;
   if (state.food && e.food !== (state.food === "si")) return false;
@@ -622,7 +636,7 @@ $("reset").addEventListener("click", function () {
   var regs = {};
   EVENTS.forEach(function (e) { regs[e.region] = 1; });
   Object.keys(regs).sort().forEach(function (r) {
-    var o = document.createElement("option"); o.value = r; o.textContent = r; $("f-region").appendChild(o);
+    var o = document.createElement("option"); o.value = r; o.textContent = r; $("g-regions").appendChild(o);
   });
   $("f-past").checked = state.past;
   if (window.matchMedia("(min-width: 721px)").matches) $("filters").open = true;

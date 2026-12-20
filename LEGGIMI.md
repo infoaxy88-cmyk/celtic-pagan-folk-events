@@ -48,6 +48,7 @@ Apri `eventi.json` su GitHub, premi la matita (Edit), aggiungi un blocco in fond
 ```
 
 - **id:** un numero che non si ripete.
+- **region e area geografica:** per l'Italia scrivi il nome della regione (es. `Piemonte`): il filtro "Area geografica" la assegna da solo a Nord, Centro o Sud/Isole. Per un evento fuori dall'Italia scrivi in `region` il nome del paese (es. `Francia`): finisce nella voce Estero.
 - **start, end:** date nel formato AAAA-MM-GG. Per un evento di un giorno sono uguali.
 - **free, camp, food:** `true` (sì), `false` (no) oppure `null` (non indicato). Per `free`, `false` significa "a pagamento".
 - **links:** uno o più link, ognuno con testo e indirizzo che inizia con `https://`.
