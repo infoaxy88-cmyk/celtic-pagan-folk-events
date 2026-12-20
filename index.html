@@ -61,7 +61,7 @@ header.top { padding-block: 28px 18px; display: flex; flex-wrap: wrap; align-ite
 .brand { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 5.5vw, 2.4rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
 .brand span { color: var(--accent); }
 .tagline { margin: 6px 0 0; color: var(--muted); max-width: 40ch; text-wrap: balance; }
-.proto { font-size: 12px; background: var(--warn-soft); color: var(--warn); padding: 6px 10px; border-radius: 6px; max-width: 34ch; }
+.proto { font-size: 12px; background: var(--warn-soft); color: var(--warn); padding: 6px 10px; border-radius: 6px; margin: 36px 0 0; }
 
 .barl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .qpart { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 8px 12px; font-weight: 500; cursor: pointer; }
@@ -181,7 +181,7 @@ dl.info dd { margin: 0; overflow-wrap: anywhere; }
 .links a { display: block; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; color: var(--accent); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
 .links a:hover { border-color: var(--accent); }
 .links small { display: block; color: var(--muted); font-weight: 400; }
-footer { margin-top: 36px; color: var(--muted); font-size: 13px; }
+footer { margin-top: 12px; color: var(--muted); font-size: 13px; }
 @media (prefers-reduced-motion: no-preference) { .card, .chip, .seg button { transition: border-color .15s, background-color .15s; } }
 
 .install { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--accent); color: var(--accent-fg); border-radius: 10px; padding: 10px 14px; margin-top: 16px; }
@@ -206,7 +206,6 @@ footer { margin-top: 36px; color: var(--muted); font-size: 13px; }
       <h1 class="brand">Calendario eventi <span>Celtic Pagan Folk</span></h1>
       <p class="tagline">Festival celtici, vichinghi e di cultura storica in un unico calendario.</p>
     </div>
-    <p class="proto">Dati raccolti dai siti degli organizzatori e da portali di eventi. Controlla sempre le date sulla pagina ufficiale.</p>
   </header>
 
   <div class="bar">
@@ -249,6 +248,8 @@ footer { margin-top: 36px; color: var(--muted); font-size: 13px; }
   <p class="notice" id="notice" hidden>Gli organizzatori non hanno ancora annunciato le prossime edizioni. Sono mostrate le edizioni 2026, già concluse.</p>
 
   <main id="view"></main>
+
+  <p class="proto">Dati raccolti dai siti degli organizzatori e da portali di eventi. Controlla sempre le date sulla pagina ufficiale.</p>
 
   <footer>Consultazione libera, senza registrazione. Dove un dato non è indicato dall'organizzatore, la scheda riporta "Non indicato". La casella "Partecipo" resta salvata solo su questo dispositivo. Previsioni meteo per gli eventi dei prossimi 7 giorni: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a>.</footer>
 </div>
