@@ -856,5 +856,33 @@
         "url": "https://utternofficial.com/"
       }
     ]
+  },
+  {
+    "id": 18,
+    "name": "Axa Briga 2027",
+    "start": "2027-09-03",
+    "end": "2027-09-05",
+    "city": "Settimo Rottaro",
+    "region": "Piemonte",
+    "address": "Settimo Rottaro (TO)",
+    "desc": "Edizione 2027 di Axa Briga a Settimo Rottaro, in provincia di Torino. Date comunicate dall'organizzazione; descrizione e programma non sono ancora disponibili: per i dettagli si rimanda alla pagina Facebook o all'organizzazione (info@axabriga.it).",
+    "free": true,
+    "price": "",
+    "camp": true,
+    "food": true,
+    "links": [
+      {
+        "label": "Sito ufficiale",
+        "url": "https://www.axabriga.it/"
+      },
+      {
+        "label": "Pagina Facebook di Axa Briga",
+        "url": "https://www.facebook.com/axa.briga/"
+      },
+      {
+        "label": "Pagina Facebook di Pobal ap Vaud",
+        "url": "https://www.facebook.com/Pobal-ap-Vaud-210588245627458/"
+      }
+    ]
   }
 ]
