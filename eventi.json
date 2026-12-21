@@ -311,8 +311,8 @@
     "end": "2027-03-14",
     "city": "Trezzo sull'Adda",
     "region": "Lombardia",
-    "address": "Live Club",
-    "desc": "Concerto della cantautrice faroese Eivør, che unisce folk nordico, composizione cinematografica e produzione moderna. Apre la serata Rabbitology. È l'unica data italiana del suo nuovo tour europeo. Orari e prezzi non sono indicati qui: consulta la pagina dei biglietti.",
+    "address": "Live Club, Trezzo sull'Adda (MI)",
+    "desc": "Concerto della cantautrice faroese Eivør, che unisce folk nordico, composizione cinematografica e produzione moderna. Apre la serata Rabbitology. È l'unica data italiana del suo nuovo tour europeo. Orari e prezzi: consulta la pagina dei biglietti.",
     "free": false,
     "price": "",
     "camp": null,
@@ -807,7 +807,7 @@
     "city": "Milano",
     "region": "Lombardia",
     "address": "Magazzini Generali, Via Pietrasanta 14",
-    "desc": "Concerto della band neofolk francese SKÁLD ai Magazzini Generali di Milano, unica data italiana confermata del nuovo tour europeo. Altre due band di supporto saranno annunciate in seguito. Biglietti in vendita su MC2Live.it e Vivaticket dalle 10:00 del 18 dicembre 2026. Orari e prezzi non sono ancora indicati.",
+    "desc": "Concerto della band neofolk francese SKÁLD ai Magazzini Generali di Milano, unica data italiana confermata del nuovo tour europeo. Altre due band di supporto saranno annunciate in seguito. Biglietti in vendita su MC2Live.it e Vivaticket dalle 10:00 del 18 dicembre 2026. Inizio alle 19:00.",
     "free": false,
     "price": "",
     "camp": null,
@@ -821,7 +821,8 @@
         "label": "Annuncio su MC2 Live",
         "url": "https://mc2live.it/skald-una-data-a-milano-a-fine-ottobre-2027/"
       }
-    ]
+    ],
+    "startTime": "19:00"
   },
   {
     "id": 17,
