@@ -884,5 +884,25 @@
         "url": "https://www.facebook.com/Pobal-ap-Vaud-210588245627458/"
       }
     ]
+  },
+  {
+    "id": 19,
+    "name": "Strigarium - Il Grande Sabba (XV edizione)",
+    "start": "2027-06-11",
+    "end": "2027-06-13",
+    "city": "Casirate d'Adda",
+    "region": "Lombardia",
+    "address": "Cascina Bosco Grosso",
+    "desc": "Manifestazione dedicata alle antiche tradizioni, ai culti e ai rituali, con conferenze, seminari, laboratori e concerti. Nell'area della festa ci sono il mercatino, l'area food e l'area divinazione.",
+    "free": true,
+    "price": "",
+    "camp": true,
+    "food": true,
+    "links": [
+      {
+        "label": "Sito ufficiale",
+        "url": "https://www.strigarium.it/"
+      }
+    ]
   }
 ]
