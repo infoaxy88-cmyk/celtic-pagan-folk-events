@@ -130,7 +130,15 @@ def apri_segnalazione(titolo, corpo, aperte):
     if not (os.environ.get("GITHUB_TOKEN") and os.environ.get("GITHUB_REPOSITORY")):
         print("\n[PROVA] Segnalazione non creata (manca GITHUB_TOKEN)\nTitolo:", titolo, "\n", corpo, "\n")
         return
-    api_github("POST", "/issues", {"title": titolo, "body": corpo, "labels": [ETICHETTA]})
+    # Il proprietario dell'archivio viene nominato (@) e assegnato: così GitHub gli manda una
+    # notifica (email e app) anche se non segue l'archivio con "Tutta l'attività".
+    proprietario = os.environ["GITHUB_REPOSITORY"].split("/")[0]
+    api_github("POST", "/issues", {
+        "title": titolo,
+        "body": "@%s\n\n%s" % (proprietario, corpo),
+        "labels": [ETICHETTA],
+        "assignees": [proprietario],
+    })
     aperte.append(titolo)
     print("Segnalazione creata:", titolo)
 
