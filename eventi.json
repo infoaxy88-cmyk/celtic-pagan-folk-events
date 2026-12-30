@@ -904,5 +904,110 @@
         "url": "https://www.strigarium.it/"
       }
     ]
+  },
+  {
+    "id": 20,
+    "name": "Adunata FEL - VIII raduno di Feudalesimo e Libertà",
+    "start": "2026-05-15",
+    "end": "2026-05-17",
+    "city": "Trezzo sull'Adda",
+    "region": "Lombardia",
+    "address": "Live Club, Trezzo sull'Adda (MI)",
+    "desc": "Ottavesimo raduno nazionale di Feudalesimo e Libertà: tre giorni di musica medievale e folk metal con spettacoli, giochi, attività, divulgazione e convivialità, con cervogia e ippocrasso. Prima edizione di tre giorni, con headliner Simonetti's Goblin (venerdì), Nanowar of Steel (sabato) e Visions of Atlantis con BardoMagno «Origins» (domenica).",
+    "free": false,
+    "price": "",
+    "camp": null,
+    "food": true,
+    "days": [
+      {
+        "title": "Venerdì 15 maggio",
+        "items": [
+          [
+            "Talk",
+            "Demoni Talk con Lamberto Bava."
+          ],
+          [
+            "Concerto",
+            "Deathless Legacy."
+          ],
+          [
+            "Headliner",
+            "Simonetti's Goblin."
+          ]
+        ]
+      },
+      {
+        "title": "Sabato 16 maggio",
+        "items": [
+          [
+            "Concerti",
+            "Cover Band 666 (metal tribute), Dank Note, Winterage, Adhras, The Fighettas, Zi Rock."
+          ],
+          [
+            "Concerto",
+            "Pino Scotto."
+          ],
+          [
+            "Headliner",
+            "Nanowar of Steel."
+          ]
+        ]
+      },
+      {
+        "title": "Domenica 17 maggio",
+        "items": [
+          [
+            "Concerti",
+            "Gli Atroci, Davide Cicalese, Corte di Lunas, Hellfox, Antiquaa Celtica."
+          ],
+          [
+            "Concerto",
+            "BardoMagno «Origins»."
+          ],
+          [
+            "Headliner",
+            "Visions of Atlantis."
+          ]
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Sito ufficiale",
+        "url": "https://www.adunata.live/adunata-2026/"
+      },
+      {
+        "label": "Edizioni passate",
+        "url": "https://www.adunata.live/edizioni-passate/"
+      },
+      {
+        "label": "Pagina Facebook",
+        "url": "https://www.facebook.com/adunatafel/"
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Adunata Open Air - Adunata FEL (prima edizione estiva)",
+    "start": "2026-09-06",
+    "end": "2026-09-06",
+    "city": "Segrate",
+    "region": "Lombardia",
+    "address": "Circolo Magnolia, Segrate (MI)",
+    "desc": "Prima edizione estiva dell'Adunata di Feudalesimo e Libertà, in occasione dei dieci anni dalla prima Adunata: una giornata di medieval-metal all'aria aperta con tre palchi, locande tematiche, mercati medievali, giochi di ruolo, talk e area food & drink. Headliner ALESTORM; sul palco anche Trick or Treat, Kanseil, Lionsoul, Valkanorr, Black Sails Band e TiTania (Radiofreccia) in DJ set.",
+    "free": false,
+    "price": "",
+    "camp": null,
+    "food": true,
+    "links": [
+      {
+        "label": "Sito ufficiale",
+        "url": "https://www.adunata.live/"
+      },
+      {
+        "label": "Pagina Facebook",
+        "url": "https://www.facebook.com/adunatafel/"
+      }
+    ]
   }
 ]
