@@ -916,7 +916,7 @@
     "desc": "Ottavo raduno nazionale di Feudalesimo e Libertà: tre giorni di musica medievale e folk metal con spettacoli, giochi, attività, divulgazione e convivialità, con cervogia e ippocrasso. Prima edizione di tre giorni, con headliner Simonetti's Goblin (venerdì), Nanowar of Steel (sabato) e Visions of Atlantis con BardoMagno «Origins» (domenica).",
     "free": false,
     "price": "",
-    "camp": null,
+    "camp": false,
     "food": true,
     "days": [
       {
@@ -989,7 +989,7 @@
     "desc": "Prima edizione estiva dell'Adunata di Feudalesimo e Libertà, in occasione dei dieci anni dalla prima Adunata: una giornata di medieval-metal all'aria aperta con tre palchi, locande tematiche, mercati medievali, giochi di ruolo, talk e area food & drink. Headliner ALESTORM; sul palco anche Trick or Treat, Kanseil, Lionsoul, Valkanorr, Black Sails Band e TiTania (Radiofreccia) in DJ set.",
     "free": false,
     "price": "",
-    "camp": null,
+    "camp": false,
     "food": true,
     "links": [
       {
